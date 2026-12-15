@@ -30,7 +30,7 @@ button{font:500 1rem system-ui,sans-serif;background:#152c30;color:white;padding
     const file=new Uint8Array(await res.arrayBuffer());
     return crypto.subtle.decrypt({name:'AES-GCM',iv:file.subarray(0,12)},key,file.subarray(12));
    }
-   const [first,cover]=await Promise.all([read('presentation.dat'),read('cover.dat')]);
+   const [first,cover]=await Promise.all([read('presentation-32.dat'),read('cover.dat')]);
    const presentation=JSON.parse(new TextDecoder().decode(first));
    const imageURL=URL.createObjectURL(new Blob([cover],{type:'image/jpeg'}));
    const scriptContent='(async (readPart)=>{'+presentation.script+'})(globalThis.loadViewingSection);delete globalThis.loadViewingSection;';
